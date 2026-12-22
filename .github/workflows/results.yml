@@ -4,12 +4,13 @@ name: Fetch results
 # branch under results/. During the election-night window each run loops for
 # ~50 minutes, checking about once a minute; outside it, each run checks once.
 
+# The schedule is off between elections: a cron has no date, so it ran every 5 minutes every evening and
+# committed to gh-pages each time, long after the 2026-11-03 results were official (last change 2026-12-15).
+# For the next election, put these back with its config, and take them out once its results are official:
+#   schedule:
+#     - cron: "*/5 22,23,0-11 * * *"   # every 5 minutes, 6 PM to 7 AM Eastern, election night
+#     - cron: "41 * * * *"             # hourly otherwise, for late counts and the canvass
 on:
-  schedule:
-    # Every 5 minutes from 6 PM to 7 AM Eastern on election night (UTC hours).
-    - cron: "*/5 22,23,0-11 * * *"
-    # Hourly otherwise, to pick up late counts and the official canvass.
-    - cron: "41 * * * *"
   workflow_dispatch:
     inputs:
       loop_minutes:
@@ -35,9 +36,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 58
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: 22
 
