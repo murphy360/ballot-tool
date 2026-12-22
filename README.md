@@ -18,7 +18,7 @@ Published to GitHub Pages from the `gh-pages` branch.
 
 It writes compact results to `gh-pages:results/<election>/latest.json`. The fetch also adds up the City of Twinsburg precincts (`283 TWINSBURG 1-A` … `297 TWINSBURG 5-C`). Township precincts (`TWINSBURG TWP …`) are excluded.
 
-The **Fetch results** workflow runs every 5 minutes on election night (6 PM–7 AM ET). Inside the window set in `config/elections/2026-11-03.json`, each run polls about once a minute for 50 minutes. Outside that window it checks once an hour, which picks up late counts and the official canvass. It pushes when the numbers change, plus a heartbeat every 10 minutes, which keeps Pages rebuilds under GitHub's limit.
+The **Fetch results** workflow is scheduled only around an election (its schedule is off now: the 2026-11-03 results are official). When scheduled, it runs every 5 minutes on election night (6 PM–7 AM ET). Inside the window set in `config/elections/2026-11-03.json`, each run polls about once a minute for 50 minutes. Outside that window it checks once an hour, which picks up late counts and the official canvass. It pushes when the numbers change, plus a heartbeat every 10 minutes, which keeps Pages rebuilds under GitHub's limit.
 
 Statewide races only include Summit County's votes. The page labels those races and links to the Ohio Secretary of State for statewide totals.
 

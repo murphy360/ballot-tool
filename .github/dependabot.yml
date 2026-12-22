@@ -1,0 +1,13 @@
+# From murphy360/standards (templates/dependabot.yml). Weekly, grouped: one pull request per ecosystem.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      actions: {patterns: ["*"]}
+  - package-ecosystem: npm
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      javascript: {patterns: ["*"]}
